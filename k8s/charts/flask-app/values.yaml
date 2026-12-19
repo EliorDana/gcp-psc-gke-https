@@ -1,0 +1,26 @@
+image:
+  repository: europe-west1-docker.pkg.dev/PROJECT/apps/flask-app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+# Public hostname (the sslip.io name of the external LB). The ingress rule
+# matches on it, because the load balancers forward the original Host header.
+host: example.sslip.io
+
+ingressClassName: nginx
+# Namespace of the NGINX controller: the only source allowed by the NetworkPolicy.
+ingressNamespace: nginx-ingress
+
+# cert-manager ClusterIssuer that signs both certificates (ingress + backend).
+clusterIssuer: internal-ca
+
+containerPort: 8443
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi

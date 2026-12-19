@@ -1,0 +1,4 @@
+# Name of the ClusterIssuer.
+name: internal-ca
+# kubernetes.io/tls Secret (in the cert-manager namespace) holding the CA cert + key.
+secretName: internal-ca

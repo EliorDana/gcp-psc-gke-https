@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "flask-app.name" . }}
+  labels:
+    {{- include "flask-app.labels" . | nindent 4 }}
+  annotations:
+    # cert-manager issues the TLS cert NGINX serves for this host (hop 3).
+    cert-manager.io/cluster-issuer: {{ .Values.clusterIssuer }}
+    # F5 NGINX: talk HTTPS to this upstream service (hop 4).
+    nginx.org/ssl-services: {{ include "flask-app.name" . }}
+spec:
+  ingressClassName: {{ .Values.ingressClassName }}
+  tls:
+    - hosts:
+        - {{ .Values.host }}
+      secretName: {{ include "flask-app.name" . }}-ingress-tls
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "flask-app.name" . }}
+                port:
+                  name: https

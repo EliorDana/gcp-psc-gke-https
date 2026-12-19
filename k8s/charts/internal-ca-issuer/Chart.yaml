@@ -1,0 +1,5 @@
+apiVersion: v2
+name: internal-ca-issuer
+description: cert-manager ClusterIssuer backed by the internal CA created by Terraform (stage 2).
+type: application
+version: 0.1.0

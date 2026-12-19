@@ -1,0 +1,22 @@
+# Backend certificate served by gunicorn (hop 4: NGINX -> Flask).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "flask-app.name" . }}-backend
+  labels:
+    {{- include "flask-app.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "flask-app.name" . }}-backend-tls
+  duration: 2160h    # 90 days
+  renewBefore: 720h  # renew 30 days before expiry
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  dnsNames:
+    - {{ include "flask-app.name" . }}
+    - {{ include "flask-app.name" . }}.{{ .Release.Namespace }}.svc
+    - {{ include "flask-app.name" . }}.{{ .Release.Namespace }}.svc.cluster.local
+  issuerRef:
+    kind: ClusterIssuer
+    name: {{ .Values.clusterIssuer }}
