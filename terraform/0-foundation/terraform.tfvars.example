@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+billing_account = "XXXXXX-XXXXXX-XXXXXX"
+prefix          = "psc-demo-xxxx" # pick something unique: project IDs are global
+region          = "europe-west1"
+zone            = "europe-west1-b"
